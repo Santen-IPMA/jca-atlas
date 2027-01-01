@@ -2,6 +2,8 @@
 
 A static site for reading the EU joint clinical assessments (JCAs) published under the HTA Regulation (EU) 2021/2282. It shows the published reports in structured views, and every claim links to the report page it comes from, with the passage highlighted.
 
+**Live site: https://santen-ipma.github.io/jca-atlas/**
+
 ## Views
 
 - **PICOs**: every PICO of every assessment, with comparator, evidence, assessors' conclusion and source page
