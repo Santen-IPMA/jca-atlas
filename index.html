@@ -919,6 +919,18 @@ main { overflow-x: clip; }
 .entry b { font-weight: 600; font-size: 14.5px; }
 .entry span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 .entry i { position: absolute; right: 16px; top: 14px; font-style: normal; color: var(--brand); }
+/* assistant placeholder */
+.box.askph { border-style: dashed; border-color: rgba(11,107,112,.35); background: rgba(255,255,255,.78); margin-top: 26px; }
+.phhead { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.phhead label { margin: 0; }
+.phtag { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a5a00; background: #fff4dc; border: 1px solid #f1d9a6; border-radius: 999px; padding: 2px 9px; }
+.box.askph .hint { max-width: 46ch; line-height: 1.45; }
+.phnote { margin-top: 16px; font-size: 14px; line-height: 1.55; color: var(--ink-2); background: #fffaf0; border: 1px solid #f1e2c2; border-radius: 14px; padding: 12px 16px; }
+.phnote b { color: #8a5a00; font-weight: 600; }
+.phnote.pulse { animation: phpulse .5s var(--ease); }
+@keyframes phpulse { from { transform: translateY(-3px); opacity: .4; } to { transform: none; opacity: 1; } }
+.askph + .examples { margin-top: 14px; }
+.askph + .examples button { font-size: 13px; }
 
 </style>
 
@@ -947,6 +959,13 @@ main { overflow-x: clip; }
       <div class="kicker">EU HTA Regulation · Joint clinical assessments</div>
       <h1>The <b>joint clinical assessments</b>, source by source.</h1>
       <p class="lede">Structured views of the published JCA reports, factual accuracy annexes and HTACG guidance, with the Commission's tracker and the national decisions that followed. Every claim links to the page it comes from, with the passage highlighted.</p>
+      <div class="box askph">
+        <div class="phhead"><label for="qbox">Ask the documents</label><span class="phtag">Placeholder</span></div>
+        <textarea id="qbox" rows="2" placeholder="Which MAICs did the assessors accept, and why?"></textarea>
+        <div class="row"><span class="hint">Reserved for the AI assistant. It will be connected to a Santen-approved internal model API.</span><button class="go" id="askBtn" type="button">Ask</button></div>
+      </div>
+      <div class="examples" id="examples"></div>
+      <div class="phnote" id="phnote" hidden><b>Not connected yet.</b> This assistant is a placeholder. Once a Santen-approved internal model API is available, it will answer from the same reports, annexes and guidance, with each claim linked to its source page. Nothing you type here is sent anywhere.</div>
       <div class="stats" id="stats"></div>
       <div class="lib" id="lib"></div>
       <div class="entry" id="entry"></div>
@@ -2277,6 +2296,15 @@ const ENTRY = [["picos", "PICOs", "Every PICO of every assessment, coloured by w
   ["pipeline", "Pipeline", "Every JCA in the Commission's tracker: published, ongoing or discontinued, and medical devices."]];
 $("entry").innerHTML = ENTRY.map(([v, t, d]) => `<button type="button" data-go="${v}"><b>${esc(t)}</b><span>${esc(d)}</span><i aria-hidden="true">→</i></button>`).join("");
 $("entry").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+/* AI assistant: placeholder until a Santen-approved internal model API is connected */
+const ASK_ENDPOINT = "";
+const EX = ["Which MAICs did the assessors accept, and why?", "Why were JCAs discontinued, and what was missing?", "What can a developer change through the factual accuracy check?", "Hat der G-BA bei Tovorafenib den JCA-Bericht berücksichtigt?"];
+$("examples").innerHTML = EX.map(e => `<button type="button">${esc(e)}</button>`).join("");
+function askPlaceholder() { $("phnote").hidden = false; $("phnote").classList.remove("pulse"); void $("phnote").offsetWidth; $("phnote").classList.add("pulse"); }
+$("examples").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { $("qbox").value = b.textContent; askPlaceholder(); } });
+$("askBtn").addEventListener("click", askPlaceholder);
+$("qbox").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); askPlaceholder(); } });
 
 /* boot */
 $("foot").textContent = `Built ${CORE.meta.built} from the JCA reports, summary reports, annexes and guidance published by the European Commission, the Commission's JCA tracker (extracted up to ${fmtD(PL.source.ongoing)}), and EMA, G-BA and HAS pages checked on ${AX.checked}. ${CORE.meta.licence_note} Wording is paraphrased; check every entry against its source.`;

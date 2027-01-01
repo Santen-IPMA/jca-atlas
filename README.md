@@ -10,6 +10,10 @@ A static site for reading the EU joint clinical assessments (JCAs) published und
 - **Regulatory & HTA**: EMA, the JCA, G-BA and HAS for each medicine, and how the JCA feeds national HTA
 - **Pipeline**: every JCA in the Commission's tracker (published, ongoing, discontinued) and medical devices
 
+## AI assistant (placeholder)
+
+The question box on the landing page is a placeholder. It is not connected to any model, and nothing typed there leaves the browser. It is reserved for an assistant that will use a Santen-approved internal model API and answer from the same documents, with each claim linked to its source page. The endpoint goes in `ASK_ENDPOINT` in `index.html`, which is empty for now.
+
 ## Run and publish
 
 No build step and no dependencies. Open `index.html` through any static web server, or publish it with GitHub Pages: repository Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`.
